@@ -4,6 +4,5 @@ StringEnumType = TypeVar("StringEnumType", bound="StringEnum")
 
 
 class StringEnum:
-    @classmethod
-    def __getitem__(cls: Type[StringEnumType], item: str) -> StringEnumType:
+    def __class_getitem__(cls, item: str) -> str:
         return getattr(cls, item.upper())
